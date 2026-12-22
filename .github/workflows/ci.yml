@@ -1,0 +1,39 @@
+name: Delivery Pipeline CI Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run CSV lint gate
+        run: |
+          python scripts/lint_csv.py input/practice-data.csv
+
+      - name: Run automated test gate
+        if: ${{ !cancelled() }}
+        run: |
+          python tests/test_ci.py
+
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-evidence
+          path: output/
+          if-no-files-found: warn

@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Accept,Accept,PASS,test-log.txt
+T02,Missing input,Reject,Reject,PASS,test-log.txt
+T03,Invalid stage,Reject,Reject,PASS,test-log.txt
